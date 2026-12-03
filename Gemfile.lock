@@ -417,7 +417,7 @@ DEPENDENCIES
   bundler-audit
   capybara
   debug
-  dotenv (~> 3.2)
+  dotenv
   image_processing (~> 1.2)
   importmap-rails
   jbuilder
