@@ -6,6 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Puzzle Path">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="turbo-cache-control" content="no-cache">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -24,6 +25,16 @@
   </head>
 
   <body>
+    <% if session_name.present? %>
+      <header class="responsive">
+        <nav aria-label="Main navigation">
+          <%= link_to "Puzzle Path", root_path %>
+          <div class="max"></div>
+          <span><%= session_name %></span>
+          <%= button_to "End session", session_path, method: :delete, class: "border" %>
+        </nav>
+      </header>
+    <% end %>
     <%= yield %>
   </body>
 </html>

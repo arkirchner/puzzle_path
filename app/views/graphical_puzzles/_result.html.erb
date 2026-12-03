@@ -1,0 +1,7 @@
+<%= turbo_frame_tag dom_id(puzzle, :result), role: "status", data: { puzzle_attempt_target: "result" } do %>
+  <% if passed == true %>
+    <strong class="primary-text">Passed</strong>
+  <% elsif passed == false %>
+    <strong class="error-text">Not passed</strong>
+  <% end %>
+<% end %>

@@ -1,0 +1,56 @@
+<article>
+  <h2>Draft details</h2>
+  <%= form_with model: puzzle do |form| %>
+    <div class="field label border">
+      <%= form.text_field :title, required: true, placeholder: " ", maxlength: GraphicalPuzzle::Definition::TITLE_LENGTH %>
+      <%= form.label :title %>
+    </div>
+
+    <fieldset>
+      <legend>Drop areas</legend>
+      <% puzzle.definition.fetch("areas", []).each.with_index(1) do |label, number| %>
+        <div class="field label border">
+          <%= text_field_tag "graphical_puzzle[areas][]", label, id: "area_#{number}",
+                required: true, placeholder: " ", maxlength: GraphicalPuzzle::Definition::LABEL_LENGTH %>
+          <%= label_tag "area_#{number}", "Drop area #{number}" %>
+        </div>
+      <% end %>
+    </fieldset>
+
+    <% puzzle.definition.fetch("shapes", []).each.with_index(1) do |shape, number| %>
+      <fieldset>
+        <legend>Shape <%= number %></legend>
+        <div class="field label border">
+          <%= text_field_tag "graphical_puzzle[shapes][][name]", shape["name"], id: "shape_name_#{number}",
+                required: true, placeholder: " ", maxlength: GraphicalPuzzle::Definition::LABEL_LENGTH %>
+          <%= label_tag "shape_name_#{number}", "Name" %>
+        </div>
+        <div class="grid">
+          <div class="s12 m4 field label border">
+            <%= select_tag "graphical_puzzle[shapes][][kind]",
+                  options_for_select(GraphicalPuzzle::Definition::KINDS, shape["kind"]), id: "shape_kind_#{number}" %>
+            <%= label_tag "shape_kind_#{number}", "Shape" %>
+          </div>
+          <div class="s12 m4 field label border">
+            <%= select_tag "graphical_puzzle[shapes][][color]",
+                  options_for_select(GraphicalPuzzle::Definition::COLORS.keys, shape["color"]), id: "shape_color_#{number}" %>
+            <%= label_tag "shape_color_#{number}", "Color" %>
+          </div>
+          <div class="s12 m4 field label border">
+            <%= select_tag "graphical_puzzle[shapes][][area]",
+                  options_for_select(puzzle.definition.fetch("areas", []).each_index.map { |index| ["Drop area #{index + 1}", index + 1] }, shape["area"]),
+                  id: "shape_area_#{number}" %>
+            <%= label_tag "shape_area_#{number}", "Correct area" %>
+          </div>
+        </div>
+      </fieldset>
+    <% end %>
+
+    <div class="row">
+      <%= form.button "Save draft" %>
+      <% if puzzle.persisted? %>
+        <%= form.button "Publish", name: "intent", value: "publish", class: "border" %>
+      <% end %>
+    </div>
+  <% end %>
+</article>

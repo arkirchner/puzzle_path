@@ -1,6 +1,6 @@
 # Security
 
-- Require authentication unless an endpoint is explicitly public. Scope record lookups to the authorized user or use the application’s authorization policy. Check publication status when loading puzzles for embedding.
+- The first slice uses a session display name for shared puzzle authoring and play. Every named session can edit and publish drafts. Check publication status when loading puzzles for embedding or checking an arrangement.
 - Use strong parameters for mass assignment and explicitly allow fields exposed in JSON responses. Validate redirect destinations.
 - Keep CSRF protection enabled for browser-facing controllers. Filter passwords, tokens, secrets, and API keys from logs.
 - Use parameterized queries or hash conditions for SQL. Pass command arguments separately from the executable and validate them when they come from external input.

@@ -1,0 +1,18 @@
+<% content_for :head do %>
+  <meta name="turbo-visit-control" content="reload">
+<% end %>
+<main class="responsive">
+  <article>
+    <h1>Enter your name</h1>
+    <% if flash[:alert] %>
+      <p class="error-text" role="alert"><%= flash[:alert] %></p>
+    <% end %>
+    <%= form_with url: session_path do |form| %>
+      <div class="field label border">
+        <%= form.text_field :name, required: true, autocomplete: "name", maxlength: SessionsController::NAME_LENGTH, placeholder: " " %>
+        <%= form.label :name %>
+      </div>
+      <%= form.button "Continue" %>
+    <% end %>
+  </article>
+</main>

@@ -1,0 +1,32 @@
+<main class="responsive">
+  <h1>Graphical puzzles</h1>
+  <section>
+    <h2>Published puzzles</h2>
+    <% if published.empty? %>
+      <p>No published puzzles here yet.</p>
+    <% else %>
+      <ul>
+        <% published.each do |puzzle| %>
+          <li><%= link_to puzzle.title, graphical_puzzle_path(puzzle) %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+  <section>
+    <h2>Drafts</h2>
+    <%= link_to "Create a puzzle", new_graphical_puzzle_path, class: "button" %>
+    <% if drafts.any? %>
+      <ul>
+        <% drafts.each do |puzzle| %>
+          <li><%= link_to puzzle.title, edit_graphical_puzzle_path(puzzle) %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+  <% if page > 1 || more %>
+    <nav aria-label="Puzzle pages">
+      <%= link_to "Newer puzzles", root_path(page: page - 1) if page > 1 %>
+      <%= link_to "Older puzzles", root_path(page: page + 1) if more %>
+    </nav>
+  <% end %>
+</main>

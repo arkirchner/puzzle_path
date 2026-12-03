@@ -1,0 +1,26 @@
+<svg viewBox="0 0 600 390" width="100%" role="img" aria-label="Puzzle board"
+     <% if interactive %>data-puzzle-attempt-target="board"
+     data-action="pointermove->puzzle-attempt#move pointerup->puzzle-attempt#drop pointercancel->puzzle-attempt#cancel"<% end %>>
+  <% board.areas.each do |area| %>
+    <text x="<%= area.x + 90 %>" y="<%= area.y - 9 %>" text-anchor="middle" fill="currentColor" font-size="15"><%= area.label %></text>
+    <rect x="<%= area.x %>" y="<%= area.y %>" width="<%= GraphicalPuzzleBoard::AREA_WIDTH %>"
+          height="<%= GraphicalPuzzleBoard::AREA_HEIGHT %>" rx="10" stroke="currentColor" fill="none"
+          <% if interactive %>data-puzzle-attempt-target="area" data-number="<%= area.number %>"<% end %> />
+  <% end %>
+  <% board.shapes.each do |shape| %>
+    <g transform="translate(<%= shape.x %> <%= shape.y %>)" fill="<%= shape.fill %>"
+       <% if interactive %>class="graphical-puzzle-shape" data-puzzle-attempt-target="shape"
+       data-number="<%= shape.number %>" data-home-x="<%= shape.x %>" data-home-y="<%= shape.y %>"
+       data-action="pointerdown->puzzle-attempt#grab lostpointercapture->puzzle-attempt#cancel"<% end %>>
+      <title><%= shape.name %></title>
+      <% case shape.kind
+         when "circle" %>
+        <circle r="18" />
+      <% when "square" %>
+        <rect x="-18" y="-18" width="36" height="36" />
+      <% when "triangle" %>
+        <polygon points="0,-20 20,16 -20,16" />
+      <% end %>
+    </g>
+  <% end %>
+</svg>

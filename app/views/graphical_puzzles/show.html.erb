@@ -1,0 +1,31 @@
+<% content_for :title, @puzzle.title %>
+<main class="responsive">
+  <article>
+    <h1><%= @puzzle.title %></h1>
+    <% if notice %>
+      <p role="status"><%= notice %></p>
+    <% end %>
+    <p>Drag each shape into its correct area, then select Check.</p>
+    <%= form_with url: check_graphical_puzzle_path(@puzzle),
+          data: { controller: "puzzle-attempt", turbo_frame: dom_id(@puzzle, :result),
+                  action: "change->puzzle-attempt#place turbo:submit-start->puzzle-attempt#startCheck turbo:submit-end->puzzle-attempt#endCheck" } do |form| %>
+      <%= render "board", board: board, interactive: true %>
+      <details>
+        <summary>Place shapes with menus</summary>
+        <% board.shapes.each do |shape| %>
+          <div class="field label border">
+            <%= select_tag "arrangement[]",
+                  options_for_select(board.area_options, arrangement[shape.number - 1]),
+                  include_blank: "Unplaced", id: "placement_#{shape.number}",
+                  data: { puzzle_attempt_target: "placement" } %>
+            <%= label_tag "placement_#{shape.number}", shape.name %>
+          </div>
+        <% end %>
+      </details>
+      <div class="row">
+        <%= form.button "Check" %>
+        <%= render "result", puzzle: @puzzle, passed: passed %>
+      </div>
+    <% end %>
+  </article>
+</main>

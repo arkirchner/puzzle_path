@@ -1,0 +1,32 @@
+<main class="responsive">
+  <h1><%= @puzzle.persisted? ? "Edit puzzle draft" : "Create a puzzle" %></h1>
+  <% if notice %>
+    <p role="status"><%= notice %></p>
+  <% end %>
+  <% @puzzle.errors.full_messages.each do |message| %>
+    <p class="error-text" role="alert"><%= message %></p>
+  <% end %>
+
+  <article>
+    <%= form_with url: (@puzzle.persisted? ? regenerate_graphical_puzzle_path(@puzzle) : generate_graphical_puzzles_path),
+          data: { turbo: false } do |form| %>
+      <div class="field textarea label border">
+        <%= form.text_area :description, value: local_assigns[:description], required: true, placeholder: " ", rows: 3,
+              maxlength: GraphicalPuzzle::Generation::DESCRIPTION_LENGTH %>
+        <%= form.label :description, "Puzzle description" %>
+      </div>
+      <%= form.button "Generate draft" %>
+    <% end %>
+  </article>
+
+  <% if @puzzle.previewable? %>
+    <article>
+      <h2>Preview</h2>
+      <%= render "board", board: GraphicalPuzzleBoard.new(@puzzle), interactive: false %>
+    </article>
+  <% end %>
+
+  <% if @puzzle.definition.present? %>
+    <%= render "fields", puzzle: @puzzle %>
+  <% end %>
+</main>

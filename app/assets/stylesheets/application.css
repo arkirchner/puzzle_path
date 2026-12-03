@@ -8,3 +8,12 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+.graphical-puzzle-shape {
+  cursor: grab;
+  touch-action: none;
+}
+
+.graphical-puzzle-shape:active {
+  cursor: grabbing;
+}

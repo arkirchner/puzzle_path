@@ -1,6 +1,6 @@
 # Puzzle Path
 
-Puzzle Path is a planned Rails app where admins create and publish SVG drag-and-drop puzzles for students. An admin can create a puzzle manually or review and edit an AI-generated puzzle before publishing it. Saving keeps the admin’s work. Publishing approves it for embedding. A student can check their arrangement and receives Passed only when every required shape is in its correct area. After Not passed, the student can adjust the arrangement and check again.
+Puzzle Path is a Rails app where a user enters a name for their session and can create, publish, and solve SVG drag-and-drop puzzles. Users can review and edit AI-generated puzzles. Saving keeps a shared draft. Publishing makes it available to play. A user receives Passed when every required shape is in its correct area. After Not passed, the user can adjust the arrangement and check again.
 
 Use the vocabulary and rules in [Graphical puzzles](docs/domains/graphical-puzzles.md) when working on puzzle behavior. Read it before changing creation, publication, embedding, or checking.
 
